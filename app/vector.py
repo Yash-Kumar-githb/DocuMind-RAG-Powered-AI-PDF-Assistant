@@ -14,7 +14,9 @@ try:
     vector_db = QdrantVectorStore.from_existing_collection(
         embedding=embedding_model,
         collection_name="sample_collection",
-        url="http://localhost:6333"
+        url=os.getenv("QDRANT_URL"),
+        api_key=os.getenv("QDRANT_API_KEY"),
+        timeout=60
     )
 
 except Exception:
@@ -22,5 +24,7 @@ except Exception:
         documents=[],
         embedding=embedding_model,
         collection_name="sample_collection",
-        url="http://localhost:6333"
+        url=os.getenv("QDRANT_URL"),
+        api_key=os.getenv("QDRANT_API_KEY"),
+        timeout=60
     )
