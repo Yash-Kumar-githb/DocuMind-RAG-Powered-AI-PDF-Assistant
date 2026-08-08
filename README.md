@@ -1,8 +1,22 @@
 # DocuMind — RAG-Powered AI PDF Assistant
 
-DocuMind is a Retrieval-Augmented Generation (RAG) based AI PDF assistant that allows users to upload PDF documents and ask questions about their content.
+DocuMind is a **Retrieval-Augmented Generation (RAG)** based AI PDF assistant that allows users to upload PDF documents and ask questions about their content.
 
-The application processes PDF documents, creates embeddings using Google Gemini, stores them in Qdrant, retrieves relevant information using semantic search, and generates context-aware answers using Gemini.
+The application extracts text from PDF documents, splits it into smaller chunks, generates embeddings using Google Gemini, stores them in Qdrant, retrieves relevant information using semantic search, and generates context-aware answers using Gemini.
+
+## 📸 Screenshots
+
+### Swagger API Documentation
+
+![Swagger UI](screenshots/swagger.png)
+
+### PDF Upload
+
+![PDF Upload](screenshots/upload.png)
+
+### RAG Question Answering
+
+![Question Answering](screenshots/query.png)
 
 ## 🚀 Features
 
@@ -10,9 +24,9 @@ The application processes PDF documents, creates embeddings using Google Gemini,
 - 🔍 Extract text from PDFs
 - ✂️ Split documents into smaller chunks
 - 🧠 Generate embeddings using Google Gemini
-- 🗄️ Store embeddings in Qdrant
+- 🗄️ Store document embeddings in Qdrant
 - 🔎 Perform semantic similarity search
-- 🤖 Generate answers using Google Gemini
+- 🤖 Generate context-aware answers using Google Gemini
 - ⚡ FastAPI REST API
 - 📚 Interactive Swagger API documentation
 - 🐳 Docker-based Qdrant setup
@@ -52,14 +66,14 @@ User Question ──────────┘
 
 ## 🛠️ Tech Stack
 
-- Python
-- FastAPI
-- LangChain
-- Google Gemini
-- Qdrant
-- Docker
-- PyPDFLoader
-- REST API
+- **Python**
+- **FastAPI**
+- **LangChain**
+- **Google Gemini**
+- **Qdrant**
+- **Docker**
+- **PyPDFLoader**
+- **REST API**
 
 ## 📁 Project Structure
 
@@ -73,6 +87,11 @@ DocuMind-RAG-Powered-AI-PDF-Assistant/
 │   ├── main.py
 │   └── vector.py
 │
+├── screenshots/
+│   ├── swagger.png
+│   ├── upload.png
+│   └── query.png
+│
 ├── docker-compose.yml
 ├── requirements.txt
 ├── .gitignore
@@ -85,7 +104,6 @@ DocuMind-RAG-Powered-AI-PDF-Assistant/
 
 ```bash
 git clone https://github.com/Yash-Kumar-githb/DocuMind-RAG-Powered-AI-PDF-Assistant.git
-
 cd DocuMind-RAG-Powered-AI-PDF-Assistant
 ```
 
@@ -115,13 +133,13 @@ Create a `.env` file in the project root:
 GOOGLE_API_KEY=your_google_api_key
 ```
 
-> Never commit your `.env` file or API keys to GitHub.
+> **Important:** Never commit your `.env` file or API keys to GitHub.
 
 ## 🐳 Start Qdrant
 
-Make sure Docker Desktop is running.
+Make sure **Docker Desktop** is running.
 
-Start Qdrant using:
+Start Qdrant:
 
 ```bash
 docker compose up -d
@@ -155,35 +173,35 @@ Open Swagger UI:
 http://127.0.0.1:8000/docs
 ```
 
-Swagger UI allows you to interactively test the API.
+Swagger UI provides an interactive interface for testing the API endpoints.
 
 ## 📤 Upload PDF
 
-Endpoint:
+### Endpoint
 
 ```text
 POST /workspace/upload
 ```
 
-Upload a PDF document.
+Upload a PDF document to the API.
 
 The application will:
 
-1. Save the PDF
-2. Extract its text
-3. Split the text into chunks
-4. Generate embeddings
+1. Save the uploaded PDF
+2. Extract text using PyPDFLoader
+3. Split the text into smaller chunks
+4. Generate embeddings using Google Gemini
 5. Store the embeddings in Qdrant
 
 ## ❓ Ask Questions
 
-Endpoint:
+### Endpoint
 
 ```text
 POST /workspace/query
 ```
 
-Ask questions about the uploaded PDF.
+Ask a question about the uploaded PDF.
 
 Example:
 
@@ -191,28 +209,28 @@ Example:
 What is the main objective of this document?
 ```
 
-The system retrieves relevant document chunks and sends the context to Gemini to generate the answer.
+The system performs a similarity search in Qdrant, retrieves relevant document chunks, and sends the retrieved context to Gemini to generate the final answer.
 
 ## 🔄 RAG Pipeline
 
 ```text
-PDF
- ↓
+PDF Upload
+    ↓
 Text Extraction
- ↓
+    ↓
 Text Chunking
- ↓
+    ↓
 Gemini Embeddings
- ↓
+    ↓
 Qdrant Vector Database
- ↓
+    ↓
 Semantic Similarity Search
- ↓
-Relevant Context
- ↓
+    ↓
+Relevant Document Context
+    ↓
 Gemini LLM
- ↓
-Answer
+    ↓
+Final Answer
 ```
 
 ## 🔐 Environment Variables
@@ -223,14 +241,14 @@ Answer
 
 ## 🚧 Future Improvements
 
-- Add a web-based frontend
-- Support multiple PDF documents
-- Improve source and page citations
-- Add authentication
-- Add document metadata filtering
-- Deploy FastAPI to the cloud
-- Use Qdrant Cloud for production
-- Add conversation history
+- 🌐 Add a web-based frontend
+- 📚 Support multiple PDF documents
+- 📑 Improve source and page citations
+- 🔐 Add authentication
+- 🗂️ Add document metadata filtering
+- ☁️ Deploy the API to the cloud
+- 🗄️ Use Qdrant Cloud for production
+- 💬 Add conversation history
 
 ## 👨‍💻 Author
 
@@ -238,7 +256,3 @@ Answer
 
 GitHub:  
 https://github.com/Yash-Kumar-githb
-
-
-
-
