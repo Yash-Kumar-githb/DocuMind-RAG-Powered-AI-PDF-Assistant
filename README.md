@@ -1,8 +1,8 @@
 # DocuMind — RAG-Powered AI PDF Assistant
 
-DocuMind is a **Retrieval-Augmented Generation (RAG)** based AI PDF assistant that allows users to upload PDF documents and ask questions about their content.
+DocuMind is a Retrieval-Augmented Generation (RAG) based AI PDF assistant that allows users to upload PDF documents and ask questions about their content.
 
-The application extracts text from PDF documents, splits it into smaller chunks, generates embeddings using Google Gemini, stores them in Qdrant, retrieves relevant information using semantic search, and generates context-aware answers using Gemini.
+The application extracts text from PDF documents, splits it into smaller chunks, generates embeddings using Google Gemini, stores them in **Qdrant Cloud**, retrieves relevant information using semantic search, and generates context-aware answers using Gemini.
 
 ## 📸 Screenshots
 
@@ -18,18 +18,22 @@ The application extracts text from PDF documents, splits it into smaller chunks,
 
 ![Question Answering](screenshots/query.png)
 
+---
+
 ## 🚀 Features
 
-- 📄 Upload PDF documents
-- 🔍 Extract text from PDFs
-- ✂️ Split documents into smaller chunks
-- 🧠 Generate embeddings using Google Gemini
-- 🗄️ Store document embeddings in Qdrant
-- 🔎 Perform semantic similarity search
-- 🤖 Generate context-aware answers using Google Gemini
-- ⚡ FastAPI REST API
-- 📚 Interactive Swagger API documentation
-- 🐳 Docker-based Qdrant setup
+* 📄 Upload PDF documents
+* 🔍 Extract text from PDFs
+* ✂️ Split documents into smaller chunks
+* 🧠 Generate embeddings using Google Gemini
+* 🗄️ Store document embeddings in Qdrant Cloud
+* 🔎 Perform semantic similarity search
+* 🤖 Generate context-aware answers using Google Gemini
+* ⚡ FastAPI REST API
+* 📚 Interactive Swagger API documentation
+* ☁️ Cloud-based vector database using Qdrant Cloud
+
+---
 
 ## 🏗️ Architecture
 
@@ -40,13 +44,13 @@ The application extracts text from PDF documents, splits it into smaller chunks,
                   PyPDFLoader
                         │
                         ▼
-                 Text Chunking
+                  Text Chunking
                         │
                         ▼
               Gemini Embeddings
                         │
                         ▼
-                    Qdrant
+                  Qdrant Cloud
                         │
                         │
 User Question ──────────┘
@@ -64,16 +68,20 @@ User Question ──────────┘
     Final Answer
 ```
 
+---
+
 ## 🛠️ Tech Stack
 
-- **Python**
-- **FastAPI**
-- **LangChain**
-- **Google Gemini**
-- **Qdrant**
-- **Docker**
-- **PyPDFLoader**
-- **REST API**
+* Python
+* FastAPI
+* LangChain
+* Google Gemini
+* Qdrant Cloud
+* PyPDFLoader
+* REST API
+* Uvicorn
+
+---
 
 ## 📁 Project Structure
 
@@ -92,66 +100,86 @@ DocuMind-RAG-Powered-AI-PDF-Assistant/
 │   ├── upload.png
 │   └── query.png
 │
-├── docker-compose.yml
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation
+---
 
-### 1. Clone the repository
+# ⚙️ Installation
+
+## 1. Clone the repository
 
 ```bash
 git clone https://github.com/Yash-Kumar-githb/DocuMind-RAG-Powered-AI-PDF-Assistant.git
+
 cd DocuMind-RAG-Powered-AI-PDF-Assistant
 ```
 
-### 2. Create a virtual environment
+## 2. Create a virtual environment
 
 ```bash
 python -m venv nvenv
 ```
 
-Activate the environment on Windows:
+### Activate the environment on Windows
 
 ```bash
 nvenv\Scripts\activate
 ```
 
-### 3. Install dependencies
+## 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+---
+
+# 🔐 Configure Environment Variables
 
 Create a `.env` file in the project root:
 
 ```env
 GOOGLE_API_KEY=your_google_api_key
+
+QDRANT_URL=your_qdrant_cloud_url
+QDRANT_API_KEY=your_qdrant_cloud_api_key
 ```
+
+### Environment Variables
+
+| Variable         | Description              |
+| ---------------- | ------------------------ |
+| `GOOGLE_API_KEY` | Google Gemini API key    |
+| `QDRANT_URL`     | Qdrant Cloud cluster URL |
+| `QDRANT_API_KEY` | Qdrant Cloud API key     |
 
 > **Important:** Never commit your `.env` file or API keys to GitHub.
 
-## 🐳 Start Qdrant
+Make sure `.env` is included in `.gitignore`.
 
-Make sure **Docker Desktop** is running.
+---
 
-Start Qdrant:
+# ☁️ Qdrant Cloud
 
-```bash
-docker compose up -d
+DocuMind uses **Qdrant Cloud** as its vector database.
+
+The application connects directly to the Qdrant Cloud cluster using the following environment variables:
+
+```env
+QDRANT_URL=your_qdrant_cloud_url
+QDRANT_API_KEY=your_qdrant_cloud_api_key
 ```
 
-Qdrant will be available at:
+Qdrant Cloud stores the document embeddings and enables semantic similarity search during question answering.
 
-```text
-http://localhost:6333
-```
+No local Qdrant server or Docker setup is required.
 
-## ▶️ Run the API
+---
+
+# ▶️ Run the API
 
 Start the FastAPI server:
 
@@ -165,7 +193,9 @@ The API will be available at:
 http://127.0.0.1:8000
 ```
 
-## 📚 API Documentation
+---
+
+# 📚 API Documentation
 
 Open Swagger UI:
 
@@ -175,7 +205,9 @@ http://127.0.0.1:8000/docs
 
 Swagger UI provides an interactive interface for testing the API endpoints.
 
-## 📤 Upload PDF
+---
+
+# 📤 Upload PDF
 
 ### Endpoint
 
@@ -191,9 +223,11 @@ The application will:
 2. Extract text using PyPDFLoader
 3. Split the text into smaller chunks
 4. Generate embeddings using Google Gemini
-5. Store the embeddings in Qdrant
+5. Store the embeddings in Qdrant Cloud
 
-## ❓ Ask Questions
+---
+
+# ❓ Ask Questions
 
 ### Endpoint
 
@@ -203,15 +237,17 @@ POST /workspace/query
 
 Ask a question about the uploaded PDF.
 
-Example:
+### Example
 
 ```text
 What is the main objective of this document?
 ```
 
-The system performs a similarity search in Qdrant, retrieves relevant document chunks, and sends the retrieved context to Gemini to generate the final answer.
+The system performs a similarity search in Qdrant Cloud, retrieves the most relevant document chunks, and sends the retrieved context to Gemini to generate the final answer.
 
-## 🔄 RAG Pipeline
+---
+
+# 🔄 RAG Pipeline
 
 ```text
 PDF Upload
@@ -222,7 +258,7 @@ Text Chunking
     ↓
 Gemini Embeddings
     ↓
-Qdrant Vector Database
+Qdrant Cloud
     ↓
 Semantic Similarity Search
     ↓
@@ -233,26 +269,69 @@ Gemini LLM
 Final Answer
 ```
 
-## 🔐 Environment Variables
+---
 
-| Variable | Description |
-|----------|-------------|
-| `GOOGLE_API_KEY` | Google Gemini API key |
+# 🧠 How DocuMind Works
 
-## 🚧 Future Improvements
+### 1. Document Ingestion
 
-- 🌐 Add a web-based frontend
-- 📚 Support multiple PDF documents
-- 📑 Improve source and page citations
-- 🔐 Add authentication
-- 🗂️ Add document metadata filtering
-- ☁️ Deploy the API to the cloud
-- 🗄️ Use Qdrant Cloud for production
-- 💬 Add conversation history
+The user uploads a PDF through the FastAPI endpoint.
 
-## 👨‍💻 Author
+### 2. Text Extraction
+
+PyPDFLoader extracts the text from the uploaded PDF.
+
+### 3. Text Chunking
+
+The extracted text is divided into smaller chunks to make retrieval more effective.
+
+### 4. Embedding Generation
+
+Google Gemini generates vector embeddings for each document chunk.
+
+### 5. Vector Storage
+
+The embeddings are stored in Qdrant Cloud.
+
+### 6. Semantic Retrieval
+
+When the user asks a question, the question is converted into an embedding and Qdrant Cloud performs a similarity search.
+
+### 7. Context-Aware Generation
+
+The most relevant PDF chunks are provided as context to Gemini, which generates the final answer.
+
+---
+
+# 🔐 Environment Variables
+
+```env
+GOOGLE_API_KEY=your_google_api_key
+QDRANT_URL=your_qdrant_cloud_url
+QDRANT_API_KEY=your_qdrant_cloud_api_key
+```
+
+Never expose these credentials publicly or commit them to GitHub.
+
+---
+
+# 🚧 Future Improvements
+
+* 🌐 Add a web-based frontend
+* 📚 Support multiple PDF documents
+* 📑 Improve source and page citations
+* 🔐 Add authentication
+* 🗂️ Add document metadata filtering
+* 💬 Add conversation history
+* 🧠 Improve retrieval and reranking
+* 📊 Add document management
+* 🚀 Improve production scalability
+
+---
+
+# 👨‍💻 Author
 
 **Yash Kumar**
 
-GitHub:  
+GitHub:
 https://github.com/Yash-Kumar-githb
